@@ -1,0 +1,67 @@
+name: Update
+on:
+  push:
+    paths: [.github/workflows/update.yml]
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - shell: python
+        run: |
+          s = open('site-actions.js').read()
+          i = s.index('  {\n    name: "make_offer"'); j = s.index('  {\n    name: "call_vote"')
+          s = s[:i] + '''  {
+              name: "make_offers",
+              description: "Make one round of offers: up to three, one to each desk, each below what that desk asks now. Each offer costs five of the sixty seconds, and a desk hears at most four. Returns every desk's reply and new price. Can't be taken back, but commits nobody: only signing does.",
+              effect: "write",
+              inputSchema: input({
+                offers: {
+                  type: "array", minItems: 1, maxItems: 3, description: "One offer for each desk still open.",
+                  items: input({ supplierId: deskInput, pricePerUnit: { type: "number", minimum: 0.01, maximum: 500, description: "Pounds a unit." } }),
+                },
+              }),
+              execute: makeOffers,
+            },
+          ''' + s[j:]
+          s = s.replace('const SPECS = [', '''/** Make the offers one after another, with a pause so the visitor can watch each one. */
+          async function makeOffers({ offers }) {
+            const replies = [];
+            for (const [index, offer] of offers.entries()) {
+              if (index) await new Promise((done) => setTimeout(done, 700));
+              const answer = App.page.offer(offer);
+              replies.push(answer.ok ? answer : { supplierId: offer.supplierId, ...answer });
+            }
+            return { ok: replies.some((reply) => reply.ok), replies, secondsLeft: App.page.secondsLeft, version: App.page.version };
+          }
+
+          const SPECS = [''')
+          open('site-actions.js', 'w').write(s)
+          m = open('agent-manifest.json').read()
+          open('agent-manifest.json', 'w').write(m.replace('"make_offer"', '"make_offers"'))
+          h = open('giant_for_a_minute.hocon').read()
+          i = h.index('- Every offer costs five seconds'); j = h.index('- Never claim a price no desk gave')
+          h = h[:i] + '''- You have four rounds. In each round, make one offer to every desk that is not final, all in one call. Read the replies before the next round.
+          - Be hard to please. Offer each desk about 80% of its current price in round one, then about 85%, 90% and 95% of whatever it asks by then. Work from the newest price each time, so your offers usually go down, not up. A desk that hears a high offer simply takes it, and the shops lose.
+          - Never offer less than 75% of the current price: it insults the desk and wastes time.
+          ''' + h[j:]
+          open('giant_for_a_minute.hocon', 'w').write(h.replace('website_make_offer"', 'website_make_offers"'))
+      - run: |
+          set -e
+          git clone -q https://github.com/cognizant-ai-labs/agentic-web /tmp/aw
+          git -C /tmp/aw checkout -q 7d00d2bb923befe3646601a513a8fcd0c816bb74
+          node /tmp/aw/skills/agentify-website/scripts/build_network.mjs giant_for_a_minute.hocon --manifest agent-manifest.json
+          node --test "tests/*.test.mjs"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git rm -rq --cached .github
+          test "$(git write-tree)" = 8ddd09a3cfff7f1b9b29174d9ca3fe2496bcfd08
+          git add -A
+          git commit -m "Agents bargain in rounds, and harder"
+          git push
