@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "giant_for_a_minute",
+  "front_man": "giant_host",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

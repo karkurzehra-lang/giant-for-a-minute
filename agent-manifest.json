@@ -1,0 +1,84 @@
+{
+  "brand": "Giant for a Minute",
+  "networks": [
+    {
+      "name": "giant_for_a_minute",
+      "front_man": "giant_host",
+      "hocon": "./giant_for_a_minute.network.json",
+      "description": "Join your small shop to a street of others, wake one giant buyer, and let it bargain with three wholesalers for you.",
+      "tags": [
+        "agentified-website",
+        "group-buying",
+        "negotiation"
+      ],
+      "sample_queries": [
+        "What is on the street today, and what does each desk charge a shop that phones alone?",
+        "I run a small café. I use 6 cases of paper cups a month and pay £68 a case. Would the giant save me money?",
+        "Wake a giant for oat milk and bargain with all three desks for me.",
+        "Wake a giant for strong flour, get the best price you can, let the shops vote, and sign the demo deal.",
+        "What does Nonna Pia pay for flour today?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "giant_for_a_minute",
+    "front_man": "giant_host",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d3fa8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "giant_for_a_minute",
+        "front_man": "giant_host",
+        "aliases": [
+          "giant_for_a_minute",
+          "giant_host"
+        ],
+        "url": "giant_for_a_minute"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_giant_state",
+      "estimate_saving",
+      "join_giant",
+      "wake_giant",
+      "make_offer",
+      "call_vote",
+      "sign_deal"
+    ]
+  }
+}

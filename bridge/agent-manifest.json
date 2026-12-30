@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "giant_for_a_minute"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "giant_for_a_minute",
+      "front_man": "giant_host",
+      "aliases": [
+        "giant_for_a_minute",
+        "giant_host"
+      ],
+      "url": "giant_for_a_minute"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

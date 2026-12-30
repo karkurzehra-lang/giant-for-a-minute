@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giant for a Minute</title>
+<meta name="description" content="Small shops join into one giant buyer for sixty seconds, bargain with wholesalers, and go back to being small shops.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/page.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Giant for a Minute</h1>
+  <p>Fourteen small shops pay small-shop prices. For sixty seconds they become one giant, bargain like one, and go home with the giant's price.</p>
+</header>
+
+<main>
+  <section class="play" aria-label="The street">
+    <div class="stage" id="stage">
+      <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
+      <svg id="street" viewBox="0 0 620 640" role="img" aria-labelledby="street-title"><title id="street-title">A street of painted shops that stack up into a giant</title></svg>
+      <div class="clock" id="clock"><strong id="seconds">60</strong><span>seconds to live</span></div>
+    </div>
+
+    <div class="side">
+      <fieldset class="goods" id="goods"><legend>What shall it buy?</legend></fieldset>
+      <div class="desks" id="desks"></div>
+      <div class="acts">
+        <button id="go" class="big" type="button">Wake the giant</button>
+        <button id="home" class="plain" type="button" hidden>Send it home</button>
+      </div>
+      <p class="say" id="say" role="status"></p>
+    </div>
+  </section>
+
+  <section class="result" id="result" hidden aria-labelledby="result-title">
+    <h2 id="result-title"></h2>
+    <p id="result-line"></p>
+    <div class="scroll"><table><thead><tr><th scope="col">Shop</th><th scope="col">Units a month</th><th scope="col">Pays, delivered</th><th scope="col">Keeps a month</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="small" id="result-note"></p>
+  </section>
+
+  <section class="join" aria-labelledby="join-title">
+    <div>
+      <h2 id="join-title">Put your shop in its chest</h2>
+      <p>The giant wakes with a hole in its chest. Add your own shop and it becomes the heart. What you pay today stays sealed: the desks see only the street's total.</p>
+    </div>
+    <form id="join">
+      <label>Shop name<input name="shopName" maxlength="24" required autocomplete="off"></label>
+      <label>Buys<select name="productId" id="join-product"></select></label>
+      <label>Units a month<input name="quantity" type="number" min="1" max="200" step="1" value="6" required></label>
+      <label>Pays today, £ a unit<input name="priceToday" type="number" min="1" max="500" step="0.01" value="68" required></label>
+      <button type="submit">Join the street</button>
+      <p id="join-say" role="status"></p>
+    </form>
+  </section>
+
+  <section class="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title">A giant with manners</h2>
+    <dl>
+      <div><dt>It can't bluff</dt><dd>It may only quote a rival price that a desk really gave.</dd></div>
+      <div><dt>Any shop can walk</dt><dd>Every shop votes in secret. If the deal is worse than the one it has, it stays home, even if that costs the others.</dd></div>
+      <div><dt>The bargainer can't sign</dt><dd>One agent bargains, another looks after the shops. Only the second can sign, and only after you say yes.</dd></div>
+      <div><dt>It eats only what it saves</dt><dd>The giant keeps 8% of each shop's saving. No saving, no fee, no subscription.</dd></div>
+    </dl>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Talk to the giant's agents</h2>
+    <p>The button above follows a fixed habit. Here, three AI agents do the bargaining: a host, the giant, and a keeper who sides with the shops. They use the same street, so watch it move while you talk.</p>
+    <p class="assistant-note">You bring your own AI key. Your messages and this page's data go to the AI provider you choose below. Nothing is signed until you confirm it.</p>
+    <p id="assistant-status" role="status">Connecting the agents… If this message stays, they could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>A demonstration for the Open Agentic Web Challenge. The shops, wholesalers and prices are invented, and signing orders nothing. Other agentic sites can call this one: see <a href="agent-manifest.json">its manifest</a> and <a href="giant_for_a_minute.network.json">its agent network</a>.</p>
+</footer>
+</body>
+</html>
