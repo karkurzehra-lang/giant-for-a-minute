@@ -76,7 +76,7 @@
       "estimate_saving",
       "join_giant",
       "wake_giant",
-      "make_offer",
+      "make_offers",
       "call_vote",
       "sign_deal"
     ]

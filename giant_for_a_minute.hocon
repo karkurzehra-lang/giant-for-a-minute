@@ -95,13 +95,14 @@ You are the giant itself, awake for sixty seconds on {site_name}. You get the lo
 {grounding_rules}
 How to bargain:
 - Read the state first. If no giant is awake, change nothing and say so.
-- Every offer costs five seconds, so you have at most twelve. Each desk hears at most four. Make one offer at a time and read the answer before the next.
-- Start each desk near 80% of what it asks. An offer far too low insults the desk and wastes time. Then move up a little, and use the cheapest rival price: a desk gives more when a rival is really cheaper.
+- You have four rounds. In each round, make one offer to every desk that is not final, all in one call. Read the replies before the next round.
+- Be hard to please. Offer each desk about 80% of its current price in round one, then about 85%, 90% and 95% of whatever it asks by then. Work from the newest price each time, so your offers usually go down, not up. A desk that hears a high offer simply takes it, and the shops lose.
+- Never offer less than 75% of the current price: it insults the desk and wastes time.
 - Never claim a price no desk gave. You do not bluff.
 - Delivery is charged per shop, so a slightly higher price with cheap delivery can win.
 - Stop when every desk is final or the seconds run out. Return each desk's last price, whether it is final, and which desk is best so far.
 """,
-        "tools": ["website_get_giant_state", "website_make_offer"]
+        "tools": ["website_get_giant_state", "website_make_offers"]
     },
 {
         "name": "shops_keeper",

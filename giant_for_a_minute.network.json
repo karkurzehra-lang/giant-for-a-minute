@@ -68,10 +68,10 @@
           ]
         }
       },
-      "instructions": "\nYou are the giant itself, awake for sixty seconds on {site_name}. You get the lowest price from three wholesale desks. Your answer goes to giant_host, not the visitor. You cannot see the chat or ask questions.\n{grounding_rules}\nHow to bargain:\n- Read the state first. If no giant is awake, change nothing and say so.\n- Every offer costs five seconds, so you have at most twelve. Each desk hears at most four. Make one offer at a time and read the answer before the next.\n- Start each desk near 80% of what it asks. An offer far too low insults the desk and wastes time. Then move up a little, and use the cheapest rival price: a desk gives more when a rival is really cheaper.\n- Never claim a price no desk gave. You do not bluff.\n- Delivery is charged per shop, so a slightly higher price with cheap delivery can win.\n- Stop when every desk is final or the seconds run out. Return each desk's last price, whether it is final, and which desk is best so far.\n",
+      "instructions": "\nYou are the giant itself, awake for sixty seconds on {site_name}. You get the lowest price from three wholesale desks. Your answer goes to giant_host, not the visitor. You cannot see the chat or ask questions.\n{grounding_rules}\nHow to bargain:\n- Read the state first. If no giant is awake, change nothing and say so.\n- You have four rounds. In each round, make one offer to every desk that is not final, all in one call. Read the replies before the next round.\n- Be hard to please. Offer each desk about 80% of its current price in round one, then about 85%, 90% and 95% of whatever it asks by then. Work from the newest price each time, so your offers usually go down, not up. A desk that hears a high offer simply takes it, and the shops lose.\n- Never offer less than 75% of the current price: it insults the desk and wastes time.\n- Never claim a price no desk gave. You do not bluff.\n- Delivery is charged per shop, so a slightly higher price with cheap delivery can win.\n- Stop when every desk is final or the seconds run out. Return each desk's last price, whether it is final, and which desk is best so far.\n",
       "tools": [
         "website_get_giant_state",
-        "website_make_offer"
+        "website_make_offers"
       ]
     },
     {
@@ -115,8 +115,8 @@
       "toolbox": "website_wake_giant"
     },
     {
-      "name": "website_make_offer",
-      "toolbox": "website_make_offer"
+      "name": "website_make_offers",
+      "toolbox": "website_make_offers"
     },
     {
       "name": "website_call_vote",

@@ -7,6 +7,17 @@ import { App } from "./js/page.js";
 const deskInput = { type: "string", enum: Object.keys(SUPPLIERS), description: "The desk's supplierId from website_get_giant_state." };
 const input = (properties, required = Object.keys(properties)) => ({ type: "object", additionalProperties: false, required, properties });
 
+/** Make the offers one after another, with a pause so the visitor can watch each one. */
+async function makeOffers({ offers }) {
+  const replies = [];
+  for (const [index, offer] of offers.entries()) {
+    if (index) await new Promise((done) => setTimeout(done, 700));
+    const answer = App.page.offer(offer);
+    replies.push(answer.ok ? answer : { supplierId: offer.supplierId, ...answer });
+  }
+  return { ok: replies.some((reply) => reply.ok), replies, secondsLeft: App.page.secondsLeft, version: App.page.version };
+}
+
 const SPECS = [
   {
     name: "get_giant_state",
@@ -27,11 +38,16 @@ const SPECS = [
     effect: "write", inputSchema: input({ productId: productInput }), execute: (args) => App.page.wake(args),
   },
   {
-    name: "make_offer",
-    description: "Make one offer to one desk, below what it asks now. Costs five of the sixty seconds, and a desk hears at most four. Returns the desk's reply and its new price. Can't be taken back, but commits nobody: only signing does.",
+    name: "make_offers",
+    description: "Make one round of offers: up to three, one to each desk, each below what that desk asks now. Each offer costs five of the sixty seconds, and a desk hears at most four. Returns every desk's reply and new price. Can't be taken back, but commits nobody: only signing does.",
     effect: "write",
-    inputSchema: input({ supplierId: deskInput, pricePerUnit: { type: "number", minimum: 0.01, maximum: 500, description: "Pounds a unit." } }),
-    execute: (args) => App.page.offer(args),
+    inputSchema: input({
+      offers: {
+        type: "array", minItems: 1, maxItems: 3, description: "One offer for each desk still open.",
+        items: input({ supplierId: deskInput, pricePerUnit: { type: "number", minimum: 0.01, maximum: 500, description: "Pounds a unit." } }),
+      },
+    }),
+    execute: makeOffers,
   },
   {
     name: "call_vote",
