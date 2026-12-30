@@ -23,6 +23,8 @@ export class App {
     $("go").addEventListener("click", App.go);
     $("home").addEventListener("click", () => App.page.sendHome());
     $("join").addEventListener("submit", App.join);
+    $("join-product").addEventListener("change", () => App.suggest($("join-product").value));
+    $("price-today").addEventListener("input", () => { App.typedPrice = true; });
     App.draw("start", {});
   }
 
@@ -44,10 +46,16 @@ export class App {
   }
 
   static pick(productId) {
-    const giant = App.page;
-    if (giant.mine && giant.productId !== productId) giant.mine = null;
-    giant.clear(productId);
-    giant.changed("picked");
+    const left = App.page.choose(productId);
+    App.page.changed("picked");
+    App.suggest(productId);
+    $("join-say").textContent = left;
+  }
+
+  /** Put a likely product and price in the form, unless the visitor typed a price. */
+  static suggest(productId) {
+    $("join-product").value = productId;
+    if (!App.typedPrice) $("price-today").value = { cups: "68", oat: "22.50", flour: "20" }[productId];
   }
 
   /** The big button: wake, bargain, vote, sign, start again. */

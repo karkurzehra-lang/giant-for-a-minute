@@ -77,12 +77,20 @@ export class Giant {
     return { ok: true, ...this.state() };
   }
 
+  /** Switch to a product. A shop that joined for another one leaves, and this says so. */
+  choose(productId) {
+    const left = this.mine && productId !== this.productId
+      ? `${this.mine.name} joined for ${this.product.name.toLowerCase()}, so it isn't in this giant. Join again to add it.` : "";
+    if (left) this.mine = null;
+    this.clear(productId);
+    return left;
+  }
+
   /** Gather the street into one buyer and get an opening price from all three desks. */
   wake({ productId }) {
     if (!Object.hasOwn(PRODUCTS, productId)) return refuse("Choose paper cups, oat milk or strong flour.");
     if (this.stage === "awake") return refuse("A giant is already awake. Finish with it or send it home first.");
-    if (this.mine && productId !== this.productId) this.mine = null;
-    this.clear(productId);
+    const left = this.choose(productId);
     const volume = this.volume();
     for (const supplier of Object.values(SUPPLIERS)) {
       const list = supplier.list[productId];
@@ -91,7 +99,7 @@ export class Giant {
     }
     this.stage = "awake";
     this.changed("woke");
-    return { ok: true, ...this.state() };
+    return { ok: true, ...(left ? { note: left } : {}), ...this.state() };
   }
 
   /** Make one offer to one desk. It costs five of the giant's sixty seconds. */

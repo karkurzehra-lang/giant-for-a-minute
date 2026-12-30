@@ -53,3 +53,11 @@ test("signing refuses a stale version and an empty street", () => {
   giant.wake({ productId: "oat" });
   assert.equal(giant.sign({ supplierId: "harrow", expectedVersion: giant.version - 1 }).ok, false);
 });
+
+test("a shop that joined for another product leaves, and is told so", () => {
+  const giant = new Giant();
+  giant.join({ shopName: "Test", productId: "cups", quantity: 5, priceToday: 68 });
+  const woke = giant.wake({ productId: "oat" });
+  assert.equal(giant.mine, null);
+  assert.match(woke.note, /joined for paper cups/);
+});
